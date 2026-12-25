@@ -14,5 +14,5 @@ javac --release 17 -encoding UTF-8 -d out src/*.java tests/*.java
 case "${1:-}" in
     test) shift; exec java -cp out StudentApiTest "$@" ;;
     demo) exec java -cp out Main ;;
-    *) exec java -cp out StudentApi "$@" ;;
+    *) exec java -cp out StudentApp "$@" ;;
 esac

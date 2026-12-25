@@ -9,5 +9,5 @@ if /i "%~1"=="test" (
 ) else if /i "%~1"=="demo" (
     java -cp out Main
 ) else (
-    java -cp out StudentApi %*
+    java -cp out StudentApp %*
 )

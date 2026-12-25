@@ -3,20 +3,31 @@
 **AII003 · Software Engineering Principles**  
 Student research and internship portfolios in Java 17.
 
-The original Student class diagram models profiles, mentors and applications. This version exposes the same objects through an HTTP API. It uses the standard JDK and requires no additional libraries.
+The original Student class diagram models profiles, mentors and applications. A Java HTTP API exposes the same objects to a browser interface. The project needs a JDK and a modern browser. There are no package installs, build tools or external services.
 
-## Run the API
+## Run StudentPath
 
-From the project root, use `bash run.sh` on macOS or Linux, or `run.bat` in Windows Command Prompt. Open [http://127.0.0.1:8080/api/students](http://127.0.0.1:8080/api/students). Use `Ctrl+C` to stop the server. Pass a port such as `bash run.sh 9090` if 8080 is busy.
+From the project root, use `bash run.sh` on macOS or Linux, or `run.bat` in Windows Command Prompt. Keep the terminal running and open [http://127.0.0.1:8080/](http://127.0.0.1:8080/). The Java server serves both the interface and the API. Opening the HTML file directly will skip the server. Use `Ctrl+C` to stop the server. Pass a port such as `bash run.sh 9090` if 8080 is busy.
 
 A full JDK 17 or newer is required. To compile and run manually, use the following commands.
 
 ```bash
 javac --release 17 -encoding UTF-8 -d out src/*.java tests/*.java
-java -cp out StudentApi
+java -cp out StudentApp
 ```
 
 The API runs locally with fictional data in memory. Changes survive a browser refresh and are cleared on restart.
+
+## Student interface · 21 December 2026
+
+1. Search by student ID or name. Filter the directory by General, Research or Internship.
+2. Click **Add student**. For example, enter Ada Lee, ST-500 and a GPA of 3.50. Choose Research, enter a research interest and assign a mentor.
+3. Open **Edit profile**, add two skills separated by a comma and save. The ID and track stay fixed so the profile keeps its application history.
+4. Choose **Add application**. Select Software Engineering Intern and submit. Change its status to Interview in the applications list.
+5. Open **Opportunities** to compare deadlines, minimum GPA and visa support. Select Taylor Reed and try Research Assistant to see the original visa rule in action.
+6. Use **View API** to inspect the JSON. Return to Students, select ST-500 and use the trash icon to test deletion. You can cancel before the record is removed.
+
+On a small screen, select a student to see the profile and use **All students** to return to the list.
 
 ## HTTP methods · 16 December 2026
 
@@ -57,6 +68,8 @@ stateDiagram-v2
 
 ## Code and tests
 
+- `src/StudentApp.java` serves the interface and starts the API on one local port.
+- `web/index.html`, `web/styles.css` and `web/app.js` contain the accessible forms, responsive layout and fetch calls.
 - `src/Main.java` runs the original console demonstration.
 - `src/StudentApi.java` maps HTTP methods and paths to Java operations.
 - `src/StudentDirectory.java` maintains portfolios and returns fields for each response.
